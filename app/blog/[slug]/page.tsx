@@ -42,7 +42,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     '@type': 'Article',
     headline: post.title,
     description: post.pageDescription ?? undefined,
-    image: post.imageUrl ?? undefined,
+    image: post.imageUrl ? new URL(post.imageUrl, SITE_URL).href : undefined,
     datePublished: post.publishedAt ?? undefined,
     dateModified: post.updatedAt ?? post.publishedAt ?? undefined,
     mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
